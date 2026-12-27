@@ -31,7 +31,7 @@ function showLoading(show) {
 }
 
 // Получаем данные пользователя по никнейму
-const WORKER = 'https://ВАШ_ВОРКЕР.workers.dev';
+const WORKER = 'https://roblox-proxy.smp3-nyanfan.workers.dev';
 
 async function fetchUser(username) {
   // 1. Находим ID по имени
