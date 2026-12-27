@@ -43,7 +43,7 @@ async function fetchUser(username) {
   const idData = await idRes.json();
 
   if (!idData.data || idData.data.length === 0) {
-    throw new Error('Пользователь не найден');
+    throw new Error('User not found');
   }
 
   const user = idData.data[0];
@@ -74,7 +74,7 @@ document.getElementById('continue1').addEventListener('click', async () => {
   error.textContent = '';
 
   if (!input) {
-    error.textContent = 'Введите никнейм';
+    error.textContent = 'Enter username';
     return;
   }
 
@@ -93,7 +93,7 @@ document.getElementById('continue1').addEventListener('click', async () => {
   } catch (e) {
     showLoading(false);
     showPage('step1');
-    error.textContent = 'Ошибка: ' + e.message;
+    error.textContent = 'Error: ' + e.message;
   }
 });
 
@@ -116,7 +116,7 @@ document.getElementById('continue2').addEventListener('click', () => {
   error.textContent = '';
 
   if (isNaN(value) || value < 0 || value > 5000) {
-    error.textContent = 'Введите число от 0 до 5000';
+    error.textContent = 'Enter number from 0 to 5000';
     return;
   }
 
