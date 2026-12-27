@@ -115,8 +115,8 @@ document.getElementById('continue2').addEventListener('click', () => {
   const error = document.getElementById('error2');
   error.textContent = '';
 
-  if (isNaN(value) || value < 0 || value > 5000) {
-    error.textContent = 'Enter number from 0 to 5000';
+  if (isNaN(value) || value < 1 || value > 5000) {
+    error.textContent = 'Enter number from 1 to 5000';
     return;
   }
 
