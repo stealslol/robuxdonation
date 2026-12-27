@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roblox Robux</title>
+  <title>Roblox Donation Website</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
 
   <div class="steps">
-    <div class="step active" data-step="1">1. Никнейм</div>
-    <div class="step" data-step="2">2. Робуксы</div>
-    <div class="step" data-step="3">3. Проверка</div>
+    <div class="step active" data-step="1">1. Username</div>
+    <div class="step" data-step="2">2. How much</div>
+    <div class="step" data-step="3">3. Check</div>
   </div>
 
   <div class="card">
 
     <!-- Шаг 1 -->
     <section id="step1" class="page active">
-      <h2>Введите ваш никнейм Roblox</h2>
+      <h2>Enter your roblox username</h2>
       <input type="text" id="username" placeholder="Например: Roblox" autocomplete="off">
       <p class="error" id="error1"></p>
       <button id="continue1" class="btn btn-accent">Continue</button>
@@ -27,7 +28,6 @@
     <!-- Загрузка -->
     <div id="loading" class="loading hidden">
       <div class="spinner"></div>
-      <p>Загрузка...</p>
     </div>
 
     <!-- Подтверждение профиля -->
@@ -42,7 +42,7 @@
 
     <!-- Шаг 2 -->
     <section id="step2" class="page">
-      <h2>Выберите количество робуксов</h2>
+      <h2>Enter robux count</h2>
       <input type="number" id="robux" min="0" max="5000" placeholder="От 0 до 5000">
       <p class="error" id="error2"></p>
       <button id="continue2" class="btn btn-accent">Continue</button>
@@ -53,7 +53,7 @@
       <img id="avatar3" class="avatar" alt="Аватар">
       <p class="display-name" id="displayName3"></p>
       <p class="username" id="uname3"></p>
-      <p class="robux-amount">Робуксы: <span id="robuxAmount"></span></p>
+      <p class="robux-amount">Robuxes: <span id="robuxAmount"></span></p>
       <h3>Is this right?</h3>
       <button id="yes3" class="btn btn-accent">Yes, all right</button>
     </section>
@@ -61,7 +61,7 @@
     <!-- Финал -->
     <section id="done" class="page">
       <div class="check">✔</div>
-      <p class="done-text">Готово!</p>
+      <p class="done-text">Done!</p>
     </section>
 
   </div>
