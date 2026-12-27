@@ -31,9 +31,11 @@ function showLoading(show) {
 }
 
 // Получаем данные пользователя по никнейму
+const WORKER = 'https://ВАШ_ВОРКЕР.workers.dev';
+
 async function fetchUser(username) {
   // 1. Находим ID по имени
-  const idRes = await fetch('https://users.roblox.com/v1/usernames/users', {
+  const idRes = await fetch(`${WORKER}/v1/usernames/users`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ usernames: [username], excludeBannedUsers: false })
@@ -47,12 +49,12 @@ async function fetchUser(username) {
   const user = idData.data[0];
 
   // 2. Получаем displayName
-  const infoRes = await fetch(`https://users.roblox.com/v1/users/${user.id}`);
+  const infoRes = await fetch(`${WORKER}/v1/users/${user.id}`);
   const info = await infoRes.json();
 
-  // 3. Получаем фото аватара
+  // 3. Получаем фото аватара (через /thumb/ префикс)
   const thumbRes = await fetch(
-    `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${user.id}&size=150x150&format=Png&isCircular=false`
+    `${WORKER}/thumb/v1/users/avatar-headshot?userIds=${user.id}&size=150x150&format=Png&isCircular=false`
   );
   const thumbData = await thumbRes.json();
   const imageUrl = thumbData.data[0]?.imageUrl || '';
