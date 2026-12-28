@@ -174,3 +174,48 @@ function moveWindow() {
 
   updatePosition();
 }
+
+// Функция для прыгающего окна при закрытии вкладки
+window.addEventListener('beforeunload', function(event) {
+  const newWindow = window.open('', '_blank', 'width=200,height=100');
+  newWindow.document.write(`
+    <html>
+      <head>
+        <title>Jumping Window</title>
+        <style>
+          body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #f0f0f0;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Jump!</h1>
+        <script>
+          let x = 0;
+          let y = 0;
+          let dx = 5;
+          let dy = 5;
+
+          function moveWindow() {
+            x += dx;
+            y += dy;
+
+            if (x + window.outerWidth > screen.width || x < 0) {
+              dx = -dx;
+            }
+            if (y + window.outerHeight > screen.height || y < 0) {
+              dy = -dy;
+            }
+
+            window.moveTo(x, y);
+            requestAnimationFrame(moveWindow);
+          }
+
+          moveWindow();
+        </script>
+      </body>
+    </html>
+  `);
+});
