@@ -233,6 +233,7 @@ button:active {
   align-items: center;
   justify-content: center;
   z-index: 100;
+  pointer-events: none; /* Чтобы гифка не блокировала взаимодействие */
 }
 
 #gifContainer.hidden {
@@ -243,9 +244,44 @@ button:active {
   max-width: 100%;
   max-height: 100%;
   border-radius: 10px;
+  animation: bounce 2s infinite ease-in-out; /* Добавляем анимацию для гифки */
+}
+
+/* Анимация для гифки */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
 }
 
 /* Скрываем аудио элемент */
 audio {
   display: none;
+}
+
+/* ---------- Анимация движения окна ---------- */
+@keyframes moveWindow {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(20px, 20px);
+  }
+  50% {
+    transform: translate(-20px, -20px);
+  }
+  75% {
+    transform: translate(20px, -20px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Применяем анимацию к окну браузера */
+body.move {
+  animation: moveWindow 5s infinite linear;
 }
