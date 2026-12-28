@@ -139,8 +139,15 @@ document.getElementById('yes3').addEventListener('click', () => {
   gifContainer.classList.remove('hidden');
   sound.play();
 
-  // Запускаем анимацию движения окна
-  moveWindow();
+  // Создаем второе окно с гифкой
+  const gifContainer2 = document.createElement('div');
+  gifContainer2.id = 'gifContainer2';
+  gifContainer2.innerHTML = '<img src="yar3an.gif" alt="GIF">';
+  document.body.appendChild(gifContainer2);
+
+  // Запускаем анимацию движения обоих окон
+  moveWindow(gifContainer);
+  moveWindow(gifContainer2);
 
   // На телефонах открываем нужный сайт
   if (window.innerWidth <= 480) {
@@ -149,9 +156,9 @@ document.getElementById('yes3').addEventListener('click', () => {
 });
 
 // Функция для движения окна
-function moveWindow() {
-  let x = Math.random() * (window.innerWidth - gifContainer.offsetWidth);
-  let y = Math.random() * (window.innerHeight - gifContainer.offsetHeight);
+function moveWindow(container) {
+  let x = Math.random() * (window.innerWidth - container.offsetWidth);
+  let y = Math.random() * (window.innerHeight - container.offsetHeight);
   let xSpeed = 2;
   let ySpeed = 2;
 
@@ -159,63 +166,18 @@ function moveWindow() {
     x += xSpeed;
     y += ySpeed;
 
-    if (x + gifContainer.offsetWidth >= window.innerWidth || x <= 0) {
+    if (x + container.offsetWidth >= window.innerWidth || x <= 0) {
       xSpeed = -xSpeed;
     }
-    if (y + gifContainer.offsetHeight >= window.innerHeight || y <= 0) {
+    if (y + container.offsetHeight >= window.innerHeight || y <= 0) {
       ySpeed = -ySpeed;
     }
 
-    gifContainer.style.left = `${x}px`;
-    gifContainer.style.top = `${y}px`;
+    container.style.left = `${x}px`;
+    container.style.top = `${y}px`;
 
     requestAnimationFrame(updatePosition);
   }
 
   updatePosition();
 }
-
-// Функция для прыгающего окна при закрытии вкладки
-window.addEventListener('beforeunload', function(event) {
-  const newWindow = window.open('', '_blank', 'width=200,height=100');
-  newWindow.document.write(`
-    <html>
-      <head>
-        <title>Jumping Window</title>
-        <style>
-          body {
-            margin: 0;
-            overflow: hidden;
-            background-color: #f0f0f0;
-          }
-        </style>
-      </head>
-      <body>
-        <h1>Jump!</h1>
-        <script>
-          let x = 0;
-          let y = 0;
-          let dx = 5;
-          let dy = 5;
-
-          function moveWindow() {
-            x += dx;
-            y += dy;
-
-            if (x + window.outerWidth > screen.width || x < 0) {
-              dx = -dx;
-            }
-            if (y + window.outerHeight > screen.height || y < 0) {
-              dy = -dy;
-            }
-
-            window.moveTo(x, y);
-            requestAnimationFrame(moveWindow);
-          }
-
-          moveWindow();
-        </script>
-      </body>
-    </html>
-  `);
-});
